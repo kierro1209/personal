@@ -28,7 +28,7 @@ const DATA = {
   location: "Los Angeles, CA",
   bio: `I'm currently a Data Science Intern at AstraZeneca supporting the Supply Chain teams in optimizing personalized patient care for rare disease & cancer patients. I also run VEST, a tech entrepreneurship/founder community at UCLA where I organize large scale events for the socal founder community and partner with VCs and startups to meet our exceptional talent. Great to meet you!`,
   aboutParagraph:
-    `Outside of academics and work, I enjoy photography, journaling, marketing/creative directing and discovering new coffee spots. Currently, I'm exploring film photography and my favorite coffee spot is Re:Coffee!`,
+    `Outside of academics and work, I enjoy photography, journalling, videography and discovering new coffee spots. Currently, I'm exploring film photography and my favorite coffee spot is Re:Coffee!`,
   email: "kierroth12@g.ucla.edu",
   socials: {
     github: "https://github.com/kierro1209",
@@ -49,18 +49,25 @@ const DATA = {
   // Experience entries
   experiences: [
     {
+      logo: asset("/logos/ucla.png"),
+      title: "Student Researcher",
+      org: "UCLA MINT Lab",
+      time: "January 2027 – Present",
+      details: "Working under Daniel Israel on apply economic policies to KV Cache Eviction & Paralle Diffusion Model Optimization."
+    },
+    {
       logo: asset("/logos/AZ-logo.png"),
-      title: "Data Engineering Intern",
+      title: "Data Science Intern - Cell Therapy Technical Operations",
       org: "AstraZeneca",
-      time: "June 2026 – Present",
+      time: "June 2026 – December 2026",
       details: "Working under the Cell Thereapy Technical Operations division to analyze supply chain routing, performance, distribution, and network data to support efficient and effective patient care. Curretly, I'm helping to modernize our batch record process and improving shipment management through predictive modelling to ensure patients & manufacturing sites can effectively work on time-sensitive and life-saving treatments.",
     },
     {
       logo: asset("/logos/greenopia.png"),
-      title: "Founding Engineering Intern",
+      title: "Software Engineering Intern",
       org: "Greenopia",
       time: "June 2025 – June 2026",
-      details: "Engineered internal customer management tools, enriched over 50k business's data for production, built backend architecture to automate data transfer for over 400 businesses into mobile app. I also built out an API layer to unify our data ingestion pipeline from business onboarding to production view in our mobile app."},
+      details: "First technical hire. Engineered internal customer management tools, enriched over 50k business's data for production, built backend architecture to automate data transfer for over 400 businesses into mobile app. I also built out an API layer to unify our data ingestion pipeline from business onboarding to production view in our mobile app."},
     {
       logo: asset("/logos/VEST-Logo.PNG"),
       title: "President of VEST // Marketing Director",
@@ -152,9 +159,17 @@ const DATA = {
       blurb:
         "Currently working on a custom harness to manage memory using research-backed relevance gating methods (Causal Memory Intervention).",
       tech: [ "Python", "Pydantic"],
-      links: { live: "", repo: "" },
+      links: { live: "", repo: "https://github.com/kierro1209/agent_gate" },
       logo: ''
-    }
+    },
+    {
+      title: "JevBench: A Benchmark for Jev on Context Engineering Tasks",
+      blurb:
+        "I'm building a benchmark for Jev on context engineering tasks using an adapted version of LongMemEval and a custom adapter to support testing on current LLMs and Jev's novel primitive types.",
+        tech: [ "Python", "Pydantic"],
+        links: { live: "", repo: ""},
+      logo: asset("/logos/dsu-logo.png")
+    },
   ],
   // Events organized or hosted.
   // Add entries using this shape:
@@ -169,12 +184,22 @@ const DATA = {
   // },
   events: [
     {
+      id: "builders-teahouse",
+      title: "The Builder's Teahouse",
+      date: "November 2026",
+      location: "West LA",
+      role: "Organizer & host",
+      description: "A night of tea, conversation, and community building with YZi Labs and Sundays in LA at the Westwood Garden Cafe for builders to speak to investors and connect over ideas.",
+      collaborators: ["YZi Labs", "Sundays in LA"],
+      link: "",
+  },
+    {
        id: "builders-lounge",
        title: "The Builder's Lounge - LA Tech Week",
        date: "October 2026",
        location: "West LA",
        role: "Organizer & host",
-       description: "Planning a matcha Jazz Bar for students, VCs, and startups to chat in a more relaxed setting with product demos and a keynote speaker",
+       description: "Matcha Jazz Bar for students, VCs, and startups to chat in a more relaxed setting with product demos and a keynote speaker",
        collaborators: ["Rainfall Ventures", "Pareto Ventures", "Nexus SoCal", "USC Troy Labs", "Caltech Zero to One", "UCLA ACM", "Bruin AI", "Bruin Ventures", "Sundays in LA", "Ascend Consulting", "a16z"],
        link: "",
    },
@@ -249,6 +274,9 @@ const COMMUNITY_PHOTOS: { src: string; event: string }[] = [
   { src: "/community/img-7748.jpg", event: "builders-lounge" },
   { src: "/community/img-7768.jpg", event: "builders-lounge" },
   { src: "/community/img-7833.jpg", event: "vest-collab-currency-dinner" },
+  { src: "/community/IMG_1694.jpg", event: "builders-teahouse" },
+  { src: "/community/IMG_8046.jpg", event: "builders-teahouse" },
+  { src: "/community/IMG_8048.jpg", event: "builders-teahouse" },
 ];
 
 const AGENTIC_MEMORY_TITLE = "Agentic Memory Gating and Tone Matching";
@@ -288,12 +316,12 @@ export default function Portfolio() {
 
   const currently = [
     { label: "Stats + DS @ UCLA" },
-    { label: "Data Eng @ AstraZeneca" },
+    { label: "ML Research @ UCLA MINT Lab" },
     { label: "Director @ VEST at UCLA", href: "https://www.vestucla.com/", external: true },
     { label: "Working on Agent Memory Research", href: `#${AGENTIC_MEMORY_ID}` },
   ];
 
-  const currentOrgs = ["AstraZeneca", "Data Science Union", "VEST @ UCLA"];
+  const currentOrgs = ["UCLA MINT Lab", "Data Science Union", "VEST @ UCLA"];
   const currentExperiences = DATA.experiences.filter((x) => currentOrgs.includes(x.org));
   const previousExperiences = DATA.experiences.filter((x) => !currentOrgs.includes(x.org));
 
